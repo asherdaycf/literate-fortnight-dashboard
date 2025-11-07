@@ -34,12 +34,6 @@ export default function AddCategories() {
 
   return (
     <div className="mx-auto max-w-3xl flex flex-col">
-      <div className="flex flex-col items-start gap-2">
-        <p className="text-md text-[var(--color-txt-secondary)]">
-          Añade nuevas categorías. Se visualizarán inmediatamente en el menú.
-        </p>
-      </div>
-
       <form onSubmit={onSubmit} className="flex flex-col gap-6 mt-6">
         {/* Nombre */}
         <div className="flex flex-col">
@@ -58,12 +52,13 @@ export default function AddCategories() {
         </div>
 
         {/* Botón */}
-        <div className="flex justify-end">
+        <div className="flex gap-4 px-4 text-sm font-bold justify-center">
+          <button className="bg-[var(--color-delete)] text-white">Cancelar</button>
           <button
             type="submit"
             disabled={pending}
-            className="p-3 bg-[var(--color-button-send)] text-white rounded-xl ml-2 cursor-pointer
-                       disabled:opacity-60 inline-flex items-center justify-center gap-2 transition"
+            className="p-3 px-4 bg-[var(--color-button-send)] text-white rounded-xl cursor-pointer
+                       disabled:opacity-60 inline-flex items-center justify-center gap-2 transition font-bold"
           >
             <Upload />
             {pending ? "Creando..." : "Agregar"}
